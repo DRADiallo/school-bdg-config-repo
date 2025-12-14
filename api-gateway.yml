@@ -1,0 +1,59 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: etudiant-service
+          uri: lb://etudiant-service
+          predicates:
+            - Path=/api/etudiants/**
+          filters:
+            - StripPrefix=0
+
+        - id: classe-service
+          uri: lb://classe-service
+          predicates:
+            - Path=/api/classes/**
+          filters:
+            - StripPrefix=0
+
+        - id: enseignant-service
+          uri: lb://enseignant-service
+          predicates:
+            - Path=/api/enseignants/**
+          filters:
+            - StripPrefix=0
+
+        - id: note-service
+          uri: lb://note-service
+          predicates:
+            - Path=/api/notes/**
+          filters:
+            - StripPrefix=0
+
+        - id: matiere-service
+          uri: lb://matiere-service
+          predicates:
+            - Path=/api/matieres/**
+          filters:
+            - StripPrefix=0
+
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
